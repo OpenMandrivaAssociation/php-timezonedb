@@ -7,7 +7,7 @@
 Summary:	Timezone Database to be used with PHP's date and time functions
 Name:		php-%{modname}
 Epoch:		3
-Version:	2026.1
+Version:	2026.6
 Release:	1
 Group:		Development/PHP
 License:	PHP License
@@ -16,7 +16,6 @@ Source0:	http://pecl.php.net/get/%{modname}-%{version}.tgz
 Source1:	A60_timezonedb.ini
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	file
@@ -50,7 +49,7 @@ phpize
 %configure \
 	--with-libdir=%{_lib} \
 	--with-%{modname}=shared,%{_prefix}
-%make
+%make_build LIBTOOL=slibtool
 
 mv modules/*.so .
 
